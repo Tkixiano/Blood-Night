@@ -1,0 +1,117 @@
+[gd_scene load_steps=11 format=3 uid="uid://1s10a1abg3pg"]
+
+[ext_resource type="Script" path="res://ASSETS/SCRIPTS/menu_configuracion.gd" id="1_33q3u"]
+[ext_resource type="Texture2D" uid="uid://bttg1pvnb2wa3" path="res://ASSETS/OTROS/MENUN.png" id="2_0ny7f"]
+[ext_resource type="Texture2D" uid="uid://cfklil50nnx23" path="res://ASSETS/PERSONAJE/negraso_sangriento.png" id="3_ll2qg"]
+[ext_resource type="Texture2D" uid="uid://bimoibs3swwbh" path="res://ASSETS/TEXTURES/LAMEJORLINTERNA2ADJSADJJ.png" id="3_t51hj"]
+[ext_resource type="AudioStream" uid="uid://bogqi8h3u8ee8" path="res://ASSETS/SONIDOS/botones_del_menu_1.wav" id="5_bbbaj"]
+[ext_resource type="AudioStream" uid="uid://clqtac1na1xrj" path="res://ASSETS/SONIDOS/OTROBOTONDELMENU2.wav" id="6_535sp"]
+[ext_resource type="AudioStream" uid="uid://bkxggcb5aoriw" path="res://ASSETS/SONIDOS/MUSICAMENU.wav" id="7_7ltn8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q83nj"]
+size = Vector2(322, 77)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c65ja"]
+size = Vector2(322, 77)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h4ujn"]
+size = Vector2(2, 2)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_33q3u")
+
+[node name="Sprite2D" type="Sprite2D" parent="." groups=["scalable"]]
+position = Vector2(575, 325)
+texture = ExtResource("2_0ny7f")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.137255, 0.137255, 0.137255, 1)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.129412, 0.129412, 0.129412, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+custom_minimum_size = Vector2(324, 0)
+offset_left = 88.0
+offset_top = 205.0
+offset_right = 412.0
+offset_bottom = 444.0
+
+[node name="Button" type="Button" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "SONIDO: ON"
+flat = true
+alignment = 0
+
+[node name="Button2" type="Button" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "ATRAS"
+flat = true
+alignment = 0
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(250, 243.5)
+shape = SubResource("RectangleShape2D_q83nj")
+
+[node name="Area2D2" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
+position = Vector2(250, 324.5)
+shape = SubResource("RectangleShape2D_c65ja")
+
+[node name="Area2D3" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3"]
+shape = SubResource("RectangleShape2D_h4ujn")
+
+[node name="Negraso" type="Sprite2D" parent="."]
+position = Vector2(950, 375)
+scale = Vector2(2, 2)
+texture = ExtResource("3_ll2qg")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(969, 330)
+rotation = 3.31613
+scale = Vector2(0.683091, 0.676876)
+texture = ExtResource("3_t51hj")
+
+[node name="Sonidos" type="Node2D" parent="."]
+
+[node name="boton1" type="AudioStreamPlayer" parent="Sonidos"]
+stream = ExtResource("5_bbbaj")
+volume_db = -20.0
+
+[node name="boton2" type="AudioStreamPlayer" parent="Sonidos"]
+stream = ExtResource("6_535sp")
+
+[node name="Fondo" type="AudioStreamPlayer" parent="Sonidos"]
+stream = ExtResource("7_7ltn8")
+volume_db = -20.0
+
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="CanvasLayer/VBoxContainer/Button" to="." method="_on_button_button_up"]
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/Button2" to="." method="_on_button_2_button_down"]
+[connection signal="button_up" from="CanvasLayer/VBoxContainer/Button2" to="." method="_on_button_2_button_up"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="area_entered" from="Area2D2" to="." method="_on_area_2d_2_area_entered"]
+[connection signal="area_exited" from="Area2D2" to="." method="_on_area_2d_2_area_exited"]

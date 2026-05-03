@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://ct2r4qlj0jkii"]
+
+[ext_resource type="Script" path="res://ASSETS/SCRIPTS/spawn_zombies_code_controller.gd" id="1_5irwp"]
+
+[node name="spawn_zombies_controller" type="Node2D" groups=["spawn_zombies"]]
+script = ExtResource("1_5irwp")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 40.0
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

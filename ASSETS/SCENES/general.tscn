@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bc1xkj4ieiq0a"]
+
+[ext_resource type="Script" path="res://ASSETS/SCRIPTS/general.gd" id="1_lntcx"]
+
+[node name="Node" type="Node"]
+script = ExtResource("1_lntcx")

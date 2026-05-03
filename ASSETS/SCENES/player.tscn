@@ -1,0 +1,159 @@
+[gd_scene load_steps=18 format=3 uid="uid://cuq6dsy5qlmfe"]
+
+[ext_resource type="Script" path="res://ASSETS/SCRIPTS/player.gd" id="1_jw8dy"]
+[ext_resource type="Texture2D" uid="uid://df1efuraslld7" path="res://ASSETS/PERSONAJE/cabeza.png" id="2_iwavk"]
+[ext_resource type="Texture2D" uid="uid://it0rcov2om3l" path="res://ASSETS/PERSONAJE/Mano.png" id="3_2qul5"]
+[ext_resource type="Texture2D" uid="uid://bimoibs3swwbh" path="res://ASSETS/TEXTURES/LAMEJORLINTERNA2ADJSADJJ.png" id="4_emhbh"]
+[ext_resource type="Texture2D" uid="uid://cfklil50nnx23" path="res://ASSETS/PERSONAJE/negraso_sangriento.png" id="5_pkn0n"]
+[ext_resource type="AudioStream" uid="uid://djhvts0yb6nag" path="res://ASSETS/SONIDOS/DISPARO.wav" id="6_k1ox5"]
+[ext_resource type="AudioStream" uid="uid://3f7aws0vmeoi" path="res://ASSETS/SONIDOS/CAMINAR.wav" id="7_7g4s1"]
+[ext_resource type="AudioStream" uid="uid://gh1ik4pqtnte" path="res://ASSETS/SONIDOS/CORRER.wav" id="8_yuuxe"]
+[ext_resource type="AudioStream" uid="uid://bycoeg23j6qhx" path="res://ASSETS/SONIDOS/DISPAROSINBALAS.wav" id="9_salnu"]
+[ext_resource type="AudioStream" uid="uid://clpi6lecma0rt" path="res://ASSETS/SONIDOS/MUERTEDELJUGADOR.wav" id="10_8y6jp"]
+[ext_resource type="AudioStream" uid="uid://cpla4hkm2mcuu" path="res://ASSETS/SONIDOS/RECARGAR.wav" id="11_34msy"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0x2qm"]
+radius = 30.0
+height = 60.0
+
+[sub_resource type="Animation" id="Animation_11y5k"]
+resource_name = "inmortal"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_nlkeu"]
+resource_name = "recibir_golpe"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wieor"]
+_data = {
+"inmortal": SubResource("Animation_11y5k"),
+"recibir_golpe": SubResource("Animation_nlkeu")
+}
+
+[sub_resource type="Animation" id="Animation_cx0jj"]
+resource_name = "disparar"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/pistola:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-2, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kxp6n"]
+_data = {
+"disparar": SubResource("Animation_cx0jj")
+}
+
+[node name="player" type="CharacterBody2D"]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_jw8dy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 1.5708
+texture = ExtResource("2_iwavk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_0x2qm")
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="pistola" type="Sprite2D" parent="Node2D"]
+position = Vector2(46, 0)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_2qul5")
+
+[node name="luz" type="PointLight2D" parent="Node2D"]
+position = Vector2(137.729, 2.50847)
+rotation = 1.5708
+scale = Vector2(84.8761, 100.851)
+shadow_item_cull_mask = 0
+texture = ExtResource("4_emhbh")
+texture_scale = 0.01
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(64, -1)
+
+[node name="MUERTO" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(2, 1)
+rotation = -0.959931
+scale = Vector2(1.42188, 1.375)
+skew = -0.174533
+texture = ExtResource("5_pkn0n")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_wieor")
+}
+
+[node name="timer_de_golpe" type="Timer" parent="."]
+one_shot = true
+
+[node name="Timer_para_recargar" type="Timer" parent="."]
+wait_time = 0.9
+one_shot = true
+
+[node name="pistola" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_kxp6n")
+}
+
+[node name="sonidos" type="Node2D" parent="."]
+
+[node name="DIsparo" type="AudioStreamPlayer" parent="sonidos"]
+stream = ExtResource("6_k1ox5")
+volume_db = -13.0
+
+[node name="caminar" type="AudioStreamPlayer" parent="sonidos"]
+stream = ExtResource("7_7g4s1")
+volume_db = -15.0
+
+[node name="correr" type="AudioStreamPlayer" parent="sonidos"]
+stream = ExtResource("8_yuuxe")
+volume_db = -10.0
+
+[node name="disparosinbalas" type="AudioStreamPlayer" parent="sonidos"]
+stream = ExtResource("9_salnu")
+
+[node name="muerte" type="AudioStreamPlayer" parent="sonidos"]
+stream = ExtResource("10_8y6jp")
+volume_db = -10.0
+
+[node name="recargar" type="AudioStreamPlayer" parent="sonidos"]
+stream = ExtResource("11_34msy")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="timer_de_golpe" to="." method="_on_timer_de_golpe_timeout"]
+[connection signal="timeout" from="Timer_para_recargar" to="." method="_on_timer_para_recargar_timeout"]

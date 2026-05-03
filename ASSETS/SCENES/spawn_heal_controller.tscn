@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://c61ui1luyecj0"]
+
+[ext_resource type="Script" path="res://ASSETS/SCRIPTS/spawn_heal.gd" id="1_h4xrv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jbamc"]
+
+[node name="spawn_heal" type="Node2D"]
+script = ExtResource("1_h4xrv")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 30.0
+one_shot = true
+
+[node name="Area2D" type="Area2D" parent="."]
+visibility_layer = 512
+collision_layer = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_jbamc")
+
+[node name="posicion_random" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="timeout" from="posicion_random" to="." method="_on_posicion_random_timeout"]

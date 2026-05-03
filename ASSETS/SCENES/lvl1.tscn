@@ -1,0 +1,301 @@
+[gd_scene load_steps=18 format=3 uid="uid://nm43jevojqfr"]
+
+[ext_resource type="Script" path="res://ASSETS/SCRIPTS/lvl1.gd" id="1_qoqqt"]
+[ext_resource type="PackedScene" uid="uid://dmk4kyr2edrdm" path="res://ASSETS/SCENES/Farol.tscn" id="2_1orir"]
+[ext_resource type="Script" path="res://ASSETS/SCRIPTS/SOUNDCONTROLER.gd" id="2_4e8xm"]
+[ext_resource type="PackedScene" uid="uid://2wrfxnypg5k7" path="res://ASSETS/SCENES/PISO.tscn" id="2_7m6u5"]
+[ext_resource type="PackedScene" uid="uid://cuq6dsy5qlmfe" path="res://ASSETS/SCENES/player.tscn" id="2_7og1m"]
+[ext_resource type="AudioStream" uid="uid://cdyqmsfqbtfpw" path="res://ASSETS/SONIDOS/MUSICAAMBIENTE.wav" id="3_8hftl"]
+[ext_resource type="PackedScene" uid="uid://ct2r4qlj0jkii" path="res://ASSETS/SCENES/spawn_zombies_controller.tscn" id="3_b8qsd"]
+[ext_resource type="PackedScene" uid="uid://b3xwcgydu5x8" path="res://ASSETS/SCENES/Camera.tscn" id="3_xfy0n"]
+[ext_resource type="PackedScene" uid="uid://lxyabyhdhr36" path="res://ASSETS/SCENES/HUD.tscn" id="5_558d5"]
+[ext_resource type="PackedScene" uid="uid://cngkocs61hilx" path="res://ASSETS/SCENES/tacho.tscn" id="6_gh3ol"]
+[ext_resource type="PackedScene" uid="uid://b8tbleqjyvcga" path="res://ASSETS/SCENES/zombie.tscn" id="7_dwasp"]
+[ext_resource type="PackedScene" uid="uid://c61ui1luyecj0" path="res://ASSETS/SCENES/spawn_heal_controller.tscn" id="10_a21pk"]
+[ext_resource type="PackedScene" uid="uid://brs3j5kipovkc" path="res://ASSETS/SCENES/Colisiones_mapa.tscn" id="11_h4wqd"]
+[ext_resource type="PackedScene" uid="uid://iovck3wd6mys" path="res://ASSETS/SCENES/edificios.tscn" id="12_urv73"]
+[ext_resource type="PackedScene" uid="uid://c7k1u3q5a1auv" path="res://ASSETS/SCENES/vallas.tscn" id="13_0v055"]
+
+[sub_resource type="Animation" id="Animation_mc7r6"]
+resource_name = "desaparecer"
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.0470588)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5bqyy"]
+_data = {
+"desaparecer": SubResource("Animation_mc7r6")
+}
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_qoqqt")
+
+[node name="SOUNDCONTROLER" type="Node2D" parent="."]
+script = ExtResource("2_4e8xm")
+
+[node name="AMBIENTAL" type="AudioStreamPlayer" parent="SOUNDCONTROLER"]
+stream = ExtResource("3_8hftl")
+volume_db = -15.0
+
+[node name="Controller" type="Node2D" parent="."]
+
+[node name="PISO" parent="Controller" instance=ExtResource("2_7m6u5")]
+
+[node name="Fondo" type="Node2D" parent="Controller"]
+
+[node name="edificios" parent="Controller/Fondo" instance=ExtResource("12_urv73")]
+position = Vector2(1686, -313)
+
+[node name="edificios2" parent="Controller/Fondo" instance=ExtResource("12_urv73")]
+position = Vector2(2886, -313)
+
+[node name="edificios3" parent="Controller/Fondo" instance=ExtResource("12_urv73")]
+position = Vector2(4086, -313)
+
+[node name="valla" parent="Controller/Fondo" instance=ExtResource("13_0v055")]
+position = Vector2(889, -577)
+rotation = 0.118211
+scale = Vector2(0.359893, 0.37475)
+
+[node name="valla2" parent="Controller/Fondo" instance=ExtResource("13_0v055")]
+position = Vector2(694, -575)
+scale = Vector2(0.3225, 0.334167)
+
+[node name="valla3" parent="Controller/Fondo" instance=ExtResource("13_0v055")]
+position = Vector2(989, -517)
+scale = Vector2(0.363333, 0.33)
+
+[node name="valla4" parent="Controller/Fondo" instance=ExtResource("13_0v055")]
+position = Vector2(509, -569)
+scale = Vector2(0.39, 0.353333)
+
+[node name="valla5" parent="Controller/Fondo" instance=ExtResource("13_0v055")]
+position = Vector2(312, -542)
+rotation = -0.225811
+scale = Vector2(0.37, 0.3)
+
+[node name="valla6" parent="Controller/Fondo" instance=ExtResource("13_0v055")]
+position = Vector2(124, -542)
+scale = Vector2(0.368333, 0.300833)
+
+[node name="valla7" parent="Controller/Fondo" instance=ExtResource("13_0v055")]
+position = Vector2(-73, -552)
+rotation = -0.106956
+scale = Vector2(0.4025, 0.365833)
+
+[node name="valla8" parent="Controller/Fondo" instance=ExtResource("13_0v055")]
+position = Vector2(-260, -569)
+rotation = 0.068236
+scale = Vector2(0.420833, 0.373333)
+
+[node name="edificios4" parent="Controller/Fondo" instance=ExtResource("12_urv73")]
+position = Vector2(-635, 83)
+rotation = -1.5708
+
+[node name="edificios5" parent="Controller/Fondo" instance=ExtResource("12_urv73")]
+position = Vector2(-635, 1283)
+rotation = -1.5708
+
+[node name="edificios6" parent="Controller/Fondo" instance=ExtResource("12_urv73")]
+position = Vector2(215, 1660)
+rotation = -3.14159
+
+[node name="edificios7" parent="Controller/Fondo" instance=ExtResource("12_urv73")]
+position = Vector2(1415, 1660)
+rotation = -3.14159
+
+[node name="edificios8" parent="Controller/Fondo" instance=ExtResource("12_urv73")]
+position = Vector2(2615, 1658)
+rotation = -3.14159
+
+[node name="edificios9" parent="Controller/Fondo" instance=ExtResource("12_urv73")]
+position = Vector2(3815, 1658)
+rotation = -3.14159
+
+[node name="valla9" parent="Controller/Fondo" instance=ExtResource("13_0v055")]
+position = Vector2(4185.44, 15.0295)
+rotation = 1.44935
+scale = Vector2(0.357607, 0.358693)
+
+[node name="valla10" parent="Controller/Fondo" instance=ExtResource("13_0v055")]
+position = Vector2(4226, 228)
+rotation = 1.57084
+scale = Vector2(0.378333, 0.436667)
+
+[node name="valla11" parent="Controller/Fondo" instance=ExtResource("13_0v055")]
+position = Vector2(4196, 453)
+rotation = 1.78578
+scale = Vector2(0.39, 0.408333)
+
+[node name="valla12" parent="Controller/Fondo" instance=ExtResource("13_0v055")]
+position = Vector2(4179, 653)
+rotation = 1.58021
+scale = Vector2(0.426667, 0.423333)
+
+[node name="valla13" parent="Controller/Fondo" instance=ExtResource("13_0v055")]
+position = Vector2(4193, 886)
+rotation = 1.54453
+scale = Vector2(0.466667, 0.513333)
+
+[node name="valla14" parent="Controller/Fondo" instance=ExtResource("13_0v055")]
+position = Vector2(4173, 1147)
+rotation = 1.88282
+scale = Vector2(0.420093, 0.407475)
+
+[node name="valla15" parent="Controller/Fondo" instance=ExtResource("13_0v055")]
+position = Vector2(4160, 1300)
+rotation = 1.48102
+scale = Vector2(0.376667, 0.4)
+
+[node name="edificios10" parent="Controller/Fondo" instance=ExtResource("12_urv73")]
+position = Vector2(-635, -1117)
+rotation = -1.5708
+
+[node name="spawn_zombies_controller" parent="Controller" instance=ExtResource("3_b8qsd")]
+position = Vector2(1388, -224)
+
+[node name="spawn_zombies_controller2" parent="Controller" instance=ExtResource("3_b8qsd")]
+position = Vector2(2132, -224)
+
+[node name="spawn_zombies_controller3" parent="Controller" instance=ExtResource("3_b8qsd")]
+position = Vector2(3232, -224)
+
+[node name="spawn_zombies_controller4" parent="Controller" instance=ExtResource("3_b8qsd")]
+position = Vector2(3316, 1564)
+
+[node name="spawn_zombies_controller5" parent="Controller" instance=ExtResource("3_b8qsd")]
+position = Vector2(2292, 1564)
+
+[node name="spawn_zombies_controller6" parent="Controller" instance=ExtResource("3_b8qsd")]
+position = Vector2(1160, 1564)
+
+[node name="spawn_zombies_controller7" parent="Controller" instance=ExtResource("3_b8qsd")]
+position = Vector2(-576, -10)
+
+[node name="spawn_zombies_controller8" parent="Controller" instance=ExtResource("3_b8qsd")]
+position = Vector2(-575, -393)
+
+[node name="spawn_zombies_controller9" parent="Controller" instance=ExtResource("3_b8qsd")]
+position = Vector2(-327, -719)
+
+[node name="spawn_zombies_controller10" parent="Controller" instance=ExtResource("3_b8qsd")]
+position = Vector2(297, -707)
+
+[node name="spawn_zombies_controller11" parent="Controller" instance=ExtResource("3_b8qsd")]
+position = Vector2(952, -710)
+
+[node name="spawn_zombies_controller12" parent="Controller" instance=ExtResource("3_b8qsd")]
+position = Vector2(-593.697, 390.3)
+
+[node name="spawn_zombies_controller13" parent="Controller" instance=ExtResource("3_b8qsd")]
+position = Vector2(-594, 1095)
+
+[node name="spawn_zombies_controller14" parent="Controller" instance=ExtResource("3_b8qsd")]
+position = Vector2(-91, 1538)
+
+[node name="spawn_zombies_controller15" parent="Controller" instance=ExtResource("3_b8qsd")]
+position = Vector2(4393, 657)
+
+[node name="player" parent="Controller" groups=["player"] instance=ExtResource("2_7og1m")]
+
+[node name="Farol" parent="Controller" instance=ExtResource("2_1orir")]
+position = Vector2(800, -67)
+
+[node name="Farol3" parent="Controller" instance=ExtResource("2_1orir")]
+position = Vector2(-94, -67)
+
+[node name="Farol2" parent="Controller" instance=ExtResource("2_1orir")]
+position = Vector2(1251, 124)
+
+[node name="Farol4" parent="Controller" instance=ExtResource("2_1orir")]
+position = Vector2(-94, 573)
+
+[node name="Farol5" parent="Controller" instance=ExtResource("2_1orir")]
+position = Vector2(355, 1021)
+
+[node name="Farol6" parent="Controller" instance=ExtResource("2_1orir")]
+position = Vector2(1251, 1021)
+
+[node name="Farol7" parent="Controller" instance=ExtResource("2_1orir")]
+position = Vector2(1829, 113)
+
+[node name="Farol8" parent="Controller" instance=ExtResource("2_1orir")]
+position = Vector2(1899, 1040)
+
+[node name="Farol9" parent="Controller" instance=ExtResource("2_1orir")]
+position = Vector2(2572, 151)
+
+[node name="Farol10" parent="Controller" instance=ExtResource("2_1orir")]
+position = Vector2(2553, 1091)
+
+[node name="Farol11" parent="Controller" instance=ExtResource("2_1orir")]
+position = Vector2(3201, 1110)
+
+[node name="Farol12" parent="Controller" instance=ExtResource("2_1orir")]
+position = Vector2(3195, 145)
+
+[node name="tacho" parent="Controller" instance=ExtResource("6_gh3ol")]
+position = Vector2(740, 141)
+
+[node name="tacho2" parent="Controller" instance=ExtResource("6_gh3ol")]
+position = Vector2(-32, 403)
+
+[node name="tacho3" parent="Controller" instance=ExtResource("6_gh3ol")]
+position = Vector2(1375, 1045)
+
+[node name="tacho4" parent="Controller" instance=ExtResource("6_gh3ol")]
+position = Vector2(2655, 216)
+
+[node name="Camera2D" parent="Controller" instance=ExtResource("3_xfy0n")]
+position_smoothing_enabled = true
+
+[node name="CanvasModulate" type="CanvasModulate" parent="Controller"]
+color = Color(0.137255, 0.137255, 0.137255, 1)
+
+[node name="HUD" parent="Controller" instance=ExtResource("5_558d5")]
+
+[node name="zombie" parent="Controller" instance=ExtResource("7_dwasp")]
+position = Vector2(746, -24)
+
+[node name="zombie2" parent="Controller" instance=ExtResource("7_dwasp")]
+position = Vector2(-17, 654)
+
+[node name="zombie3" parent="Controller" instance=ExtResource("7_dwasp")]
+position = Vector2(385, -186)
+
+[node name="spawn_heal" parent="Controller" instance=ExtResource("10_a21pk")]
+position = Vector2(1185, 1057)
+
+[node name="spawn_heal2" parent="Controller" instance=ExtResource("10_a21pk")]
+position = Vector2(2466, 224)
+
+[node name="spawn_heal3" parent="Controller" instance=ExtResource("10_a21pk")]
+position = Vector2(3296, 1183)
+
+[node name="spawn_heal4" parent="Controller" instance=ExtResource("10_a21pk")]
+position = Vector2(736, -32)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Controller"]
+root_node = NodePath("../..")
+libraries = {
+"": SubResource("AnimationLibrary_5bqyy")
+}
+
+[node name="Timer" type="Timer" parent="Controller"]
+wait_time = 2.0
+one_shot = true
+
+[node name="StaticBody2D" parent="Controller" instance=ExtResource("11_h4wqd")]
+
+[connection signal="animation_finished" from="Controller/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="Controller/Timer" to="." method="_on_timer_timeout"]

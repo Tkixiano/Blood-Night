@@ -1,0 +1,92 @@
+[gd_scene load_steps=5 format=3 uid="uid://oh3fq0louv4n"]
+
+[ext_resource type="Script" path="res://ASSETS/SCRIPTS/Menu_de_pausa.gd" id="1_1ffj5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7u5mr"]
+size = Vector2(370, 77)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2lvua"]
+size = Vector2(370, 77)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eqykf"]
+size = Vector2(1.5, 1.5)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1ffj5")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.109804, 0.109804, 0.109804, 0.913725)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -185.0
+offset_top = -85.5
+offset_right = 185.0
+offset_bottom = 145.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Menu de pausa"
+
+[node name="Button" type="Button" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Continuar"
+flat = true
+
+[node name="Button2" type="Button" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Salir"
+flat = true
+
+[node name="Area_continuar" type="Area2D" parent="CanvasLayer"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/Area_continuar"]
+position = Vector2(576, 350.5)
+shape = SubResource("RectangleShape2D_7u5mr")
+
+[node name="Area_salir" type="Area2D" parent="CanvasLayer"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/Area_salir"]
+position = Vector2(576, 431.5)
+shape = SubResource("RectangleShape2D_2lvua")
+
+[node name="Area_mouse" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area_mouse"]
+shape = SubResource("RectangleShape2D_eqykf")
+
+[node name="sonidos" type="Node2D" parent="."]
+
+[node name="boton1" type="AudioStreamPlayer" parent="sonidos"]
+
+[node name="boton2" type="AudioStreamPlayer" parent="sonidos"]
+
+[connection signal="button_up" from="CanvasLayer/VBoxContainer/Button" to="." method="_on_button_button_up"]
+[connection signal="button_up" from="CanvasLayer/VBoxContainer/Button2" to="." method="_on_button_2_button_up"]
+[connection signal="area_entered" from="CanvasLayer/Area_continuar" to="." method="_on_area_continuar_area_entered"]
+[connection signal="area_exited" from="CanvasLayer/Area_continuar" to="." method="_on_area_continuar_area_exited"]
+[connection signal="area_entered" from="CanvasLayer/Area_salir" to="." method="_on_area_salir_area_entered"]
+[connection signal="area_exited" from="CanvasLayer/Area_salir" to="." method="_on_area_salir_area_exited"]

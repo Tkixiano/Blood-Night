@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cai585nfoth77"
+
+[deps]
+
+files=["res://ASSETS/DATABASE/Base_de_datos.0.translation"]
+
+source_file="res://ASSETS/DATABASE/Base_de_datos.csv"
+dest_files=["res://ASSETS/DATABASE/Base_de_datos.0.translation"]
+
+[params]
+
+compress=true
+delimiter=0

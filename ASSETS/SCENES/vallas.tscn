@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7k1u3q5a1auv"]
+
+[ext_resource type="Texture2D" uid="uid://dadl4fhdiuvuk" path="res://ASSETS/OTROS/valla.png" id="1_22yx2"]
+
+[node name="valla" type="Sprite2D"]
+texture = ExtResource("1_22yx2")

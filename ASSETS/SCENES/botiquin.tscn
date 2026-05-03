@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://bwwcop3pdy0qs"]
+
+[ext_resource type="Script" path="res://ASSETS/SCRIPTS/botiquin.gd" id="1_cwjtv"]
+[ext_resource type="Texture2D" uid="uid://b5uvcpp63n0tk" path="res://ASSETS/OTROS/Botiquin.png" id="2_fh5yc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xwvid"]
+size = Vector2(70, 57)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ssm7f"]
+light_mode = 2
+
+[node name="Heal" type="Area2D"]
+show_behind_parent = true
+light_mask = 513
+collision_layer = 129
+script = ExtResource("1_cwjtv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, -0.5)
+shape = SubResource("RectangleShape2D_xwvid")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_ssm7f")
+position = Vector2(1, -3)
+texture = ExtResource("2_fh5yc")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

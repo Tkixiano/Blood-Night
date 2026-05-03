@@ -1,0 +1,183 @@
+[gd_scene load_steps=5 format=3 uid="uid://dljtit0g432cg"]
+
+[ext_resource type="Script" path="res://ASSETS/SCRIPTS/moriste.gd" id="1_avmbg"]
+[ext_resource type="FontFile" uid="uid://dcsg6es4agxth" path="res://ASSETS/FONT/Minecrafter.Reg.ttf" id="2_ah6q7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e056s"]
+size = Vector2(305, 58)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lo7cr"]
+size = Vector2(2, 2)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_avmbg")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.211765, 0.211765, 0.211765, 0.333333)
+
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2(0, 150)
+
+[node name="Label" type="Label" parent="Node2D"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 401.5
+offset_right = 750.5
+offset_bottom = 76.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_ah6q7")
+theme_override_font_sizes/font_size = 75
+text = "MORISTE"
+
+[node name="Node2D2" type="Node2D" parent="."]
+
+[node name="Label" type="Label" parent="Node2D2"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 300.0
+offset_top = 300.0
+offset_right = 636.0
+offset_bottom = 351.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_ah6q7")
+theme_override_font_sizes/font_size = 50
+text = "PuntuAcion"
+
+[node name="Label2" type="Label" parent="Node2D2"]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 750.0
+offset_top = 298.5
+offset_right = 873.0
+offset_bottom = 349.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_ah6q7")
+theme_override_font_sizes/font_size = 50
+
+[node name="Button" type="Button" parent="Node2D2"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -661.0
+offset_top = 502.0
+offset_right = -183.0
+offset_bottom = 561.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_ah6q7")
+theme_override_font_sizes/font_size = 50
+text = "volver Al menu"
+flat = true
+
+[node name="Button2" type="Button" parent="Node2D2"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -661.0
+offset_top = 426.0
+offset_right = -183.0
+offset_bottom = 485.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_ah6q7")
+theme_override_font_sizes/font_size = 50
+text = "volver A jugAr"
+flat = true
+
+[node name="Button3" type="Button" parent="Node2D2"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 409.0
+offset_top = 510.0
+offset_right = 714.0
+offset_bottom = 569.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_ah6q7")
+theme_override_font_sizes/font_size = 50
+text = "enviAr"
+flat = true
+
+[node name="Label3" type="Label" parent="Node2D2"]
+offset_left = 392.0
+offset_top = 372.0
+offset_right = 743.0
+offset_bottom = 413.0
+theme_override_fonts/font = ExtResource("2_ah6q7")
+theme_override_font_sizes/font_size = 30
+text = "ingresA tu nombre"
+
+[node name="Area_boton" type="Area2D" parent="."]
+position = Vector2(-998, 30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area_boton"]
+position = Vector2(576, 501.5)
+shape = SubResource("RectangleShape2D_e056s")
+
+[node name="Area_boton2" type="Area2D" parent="."]
+position = Vector2(-998, -5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area_boton2"]
+position = Vector2(575, 457)
+shape = SubResource("RectangleShape2D_e056s")
+
+[node name="Area_boton3" type="Area2D" parent="."]
+position = Vector2(-11, 77)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area_boton3"]
+position = Vector2(572.5, 462)
+shape = SubResource("RectangleShape2D_e056s")
+
+[node name="Area_mouse" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area_mouse"]
+shape = SubResource("RectangleShape2D_lo7cr")
+
+[node name="LineEdit" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 392.0
+offset_top = 421.0
+offset_right = 734.0
+offset_bottom = 488.0
+theme_override_font_sizes/font_size = 25
+placeholder_text = "10 caracteres max"
+alignment = 1
+max_length = 10
+
+[connection signal="button_up" from="Node2D2/Button" to="." method="_on_button_button_up"]
+[connection signal="button_up" from="Node2D2/Button2" to="." method="_on_button_2_button_up"]
+[connection signal="button_up" from="Node2D2/Button3" to="." method="_on_button_3_button_up"]
+[connection signal="area_entered" from="Area_boton" to="." method="_on_area_boton_area_entered"]
+[connection signal="area_exited" from="Area_boton" to="." method="_on_area_boton_area_exited"]
+[connection signal="area_entered" from="Area_boton2" to="." method="_on_area_boton_2_area_entered"]
+[connection signal="area_exited" from="Area_boton2" to="." method="_on_area_boton_2_area_exited"]
+[connection signal="area_entered" from="Area_boton3" to="." method="_on_area_boton_3_area_entered"]
+[connection signal="area_exited" from="Area_boton3" to="." method="_on_area_boton_3_area_exited"]

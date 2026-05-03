@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://dmk4kyr2edrdm"]
+
+[ext_resource type="Texture2D" uid="uid://bpxsw0k1oqf6g" path="res://ASSETS/OTROS/farol.png" id="1_dktbr"]
+[ext_resource type="Script" path="res://ASSETS/SCRIPTS/Farol.gd" id="1_qnv5i"]
+[ext_resource type="Texture2D" uid="uid://b3jtpg1ugvkv2" path="res://ASSETS/TEXTURES/farol.png" id="2_yfk6b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf0df"]
+size = Vector2(56, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w30rd"]
+size = Vector2(38, 135)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hbgog"]
+size = Vector2(58, 8)
+
+[node name="Farol" type="StaticBody2D"]
+top_level = true
+collision_layer = 6
+collision_mask = 6
+script = ExtResource("1_qnv5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 29)
+scale = Vector2(2.513, 1)
+texture = ExtResource("1_dktbr")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(0, 33)
+energy = 2.0
+shadow_enabled = true
+texture = ExtResource("2_yfk6b")
+texture_scale = 0.75
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 122)
+shape = SubResource("RectangleShape2D_yf0df")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-1, 57.5)
+shape = SubResource("RectangleShape2D_w30rd")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 122)
+shape = SubResource("RectangleShape2D_hbgog")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

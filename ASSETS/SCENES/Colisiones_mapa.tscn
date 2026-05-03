@@ -1,0 +1,56 @@
+[gd_scene load_steps=7 format=3 uid="uid://brs3j5kipovkc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ko5hg"]
+size = Vector2(2095, 174.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_urnlo"]
+size = Vector2(1653, 116.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ubgg"]
+size = Vector2(4649, 150.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_emn20"]
+size = Vector2(536.5, 105)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wyhlo"]
+size = Vector2(3055, 82)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7eoe2"]
+size = Vector2(1738.75, 68.25)
+
+[node name="StaticBody2D" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-472.375, 412.5)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_ko5hg")
+one_way_collision = true
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(267, -571)
+rotation = 3.14159
+shape = SubResource("RectangleShape2D_urnlo")
+one_way_collision = true
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="."]
+position = Vector2(1882.5, 1485.75)
+shape = SubResource("RectangleShape2D_7ubgg")
+one_way_collision = true
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="."]
+position = Vector2(1140, -332)
+rotation = -1.5708
+shape = SubResource("RectangleShape2D_emn20")
+one_way_collision = true
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="."]
+position = Vector2(2669.5, -105)
+rotation = 3.14159
+shape = SubResource("RectangleShape2D_wyhlo")
+one_way_collision = true
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="."]
+position = Vector2(4188.88, 736.625)
+rotation = -1.5708
+shape = SubResource("RectangleShape2D_7eoe2")
+one_way_collision = true

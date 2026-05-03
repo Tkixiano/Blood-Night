@@ -1,0 +1,239 @@
+[gd_scene load_steps=16 format=3 uid="uid://c13duclvhq5i0"]
+
+[ext_resource type="Script" path="res://ASSETS/SCRIPTS/menu1.gd" id="1_1toke"]
+[ext_resource type="Texture2D" uid="uid://bttg1pvnb2wa3" path="res://ASSETS/OTROS/MENUN.png" id="2_4oi70"]
+[ext_resource type="Texture2D" uid="uid://bimoibs3swwbh" path="res://ASSETS/TEXTURES/LAMEJORLINTERNA2ADJSADJJ.png" id="3_2cw5q"]
+[ext_resource type="Texture2D" uid="uid://bk6clfcrgqew0" path="res://ASSETS/PERSONAJE/negraso.png" id="4_d3v6j"]
+[ext_resource type="Script" path="res://ASSETS/SCRIPTS/PODIO.gd" id="4_hc7yd"]
+[ext_resource type="Texture2D" uid="uid://p7p17f8vl708" path="res://ASSETS/OTROS/logo.png" id="5_t50xy"]
+[ext_resource type="AudioStream" uid="uid://bkxggcb5aoriw" path="res://ASSETS/SONIDOS/MUSICAMENU.wav" id="6_os3ek"]
+[ext_resource type="AudioStream" uid="uid://bogqi8h3u8ee8" path="res://ASSETS/SONIDOS/botones_del_menu_1.wav" id="7_4vcb4"]
+[ext_resource type="AudioStream" uid="uid://clqtac1na1xrj" path="res://ASSETS/SONIDOS/OTROBOTONDELMENU2.wav" id="8_vahun"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0s2eg"]
+size = Vector2(259, 78)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_snpsa"]
+size = Vector2(259, 76)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_87p48"]
+size = Vector2(259, 77)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tq43r"]
+size = Vector2(4, 4)
+
+[sub_resource type="Animation" id="Animation_u4h33"]
+resource_name = "change_scene"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eboxx"]
+_data = {
+"change_scene": SubResource("Animation_u4h33")
+}
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1toke")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.196078, 0.223529, 0.231373, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(575, 325)
+texture = ExtResource("2_4oi70")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Logo" type="Sprite2D" parent="CanvasLayer"]
+position = Vector2(295, 156)
+scale = Vector2(0.4, 0.3)
+texture = ExtResource("5_t50xy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -486.0
+offset_top = -74.0
+offset_right = -228.0
+offset_bottom = 165.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Play" type="Button" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = " JUGAR"
+flat = true
+alignment = 0
+
+[node name="Options" type="Button" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 49
+text = "OPCIONES"
+flat = true
+alignment = 0
+
+[node name="Exit" type="Button" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "SALIR"
+flat = true
+alignment = 0
+
+[node name="PODIO" type="Node2D" parent="CanvasLayer"]
+script = ExtResource("4_hc7yd")
+
+[node name="Label" type="Label" parent="CanvasLayer/PODIO"]
+offset_left = 616.0
+offset_top = -12.0
+offset_right = 964.0
+offset_bottom = 62.0
+theme_override_font_sizes/font_size = 35
+text = "Mejores jugadores"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer/PODIO"]
+offset_left = 590.0
+offset_top = 40.0
+offset_right = 630.0
+offset_bottom = 297.0
+theme_override_font_sizes/font_size = 35
+text = "1.
+2.
+3.
+4.
+5."
+
+[node name="TOP1" type="Label" parent="CanvasLayer/PODIO"]
+offset_left = 700.0
+offset_top = 40.0
+offset_right = 899.0
+offset_bottom = 89.0
+theme_override_font_sizes/font_size = 35
+
+[node name="TOP2" type="Label" parent="CanvasLayer/PODIO"]
+offset_left = 700.0
+offset_top = 90.0
+offset_right = 899.0
+offset_bottom = 139.0
+theme_override_font_sizes/font_size = 35
+
+[node name="TOP3" type="Label" parent="CanvasLayer/PODIO"]
+offset_left = 700.0
+offset_top = 140.0
+offset_right = 740.0
+offset_bottom = 163.0
+theme_override_font_sizes/font_size = 35
+
+[node name="TOP4" type="Label" parent="CanvasLayer/PODIO"]
+offset_left = 700.0
+offset_top = 190.0
+offset_right = 740.0
+offset_bottom = 213.0
+theme_override_font_sizes/font_size = 35
+
+[node name="TOP5" type="Label" parent="CanvasLayer/PODIO"]
+offset_left = 700.0
+offset_top = 240.0
+offset_right = 740.0
+offset_bottom = 263.0
+theme_override_font_sizes/font_size = 35
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.137255, 0.137255, 0.137255, 1)
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(0, 45)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(217.5, 244)
+shape = SubResource("RectangleShape2D_0s2eg")
+
+[node name="Area2D2" type="Area2D" parent="."]
+position = Vector2(0, 45)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
+position = Vector2(217.5, 324)
+shape = SubResource("RectangleShape2D_snpsa")
+
+[node name="Area2D3" type="Area2D" parent="."]
+position = Vector2(0, 45)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3"]
+position = Vector2(217.5, 404.5)
+shape = SubResource("RectangleShape2D_87p48")
+
+[node name="area_mouse" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area_mouse"]
+shape = SubResource("RectangleShape2D_tq43r")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_eboxx")
+}
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(969, 330)
+rotation = 3.31613
+scale = Vector2(0.683091, 0.676876)
+texture = ExtResource("3_2cw5q")
+
+[node name="Negraso" type="Sprite2D" parent="."]
+position = Vector2(950, 375)
+scale = Vector2(2, 2)
+texture = ExtResource("4_d3v6j")
+
+[node name="sonidos" type="Node2D" parent="."]
+
+[node name="fondo" type="AudioStreamPlayer" parent="sonidos"]
+stream = ExtResource("6_os3ek")
+volume_db = -20.0
+
+[node name="Boton" type="AudioStreamPlayer" parent="sonidos"]
+stream = ExtResource("7_4vcb4")
+volume_db = -20.0
+
+[node name="boton_presionado" type="AudioStreamPlayer" parent="sonidos"]
+stream = ExtResource("8_vahun")
+
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/Play" to="." method="_on_play_button_down"]
+[connection signal="button_up" from="CanvasLayer/VBoxContainer/Play" to="." method="_on_play_button_up"]
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/Options" to="." method="_on_options_button_down"]
+[connection signal="button_up" from="CanvasLayer/VBoxContainer/Options" to="." method="_on_options_button_up"]
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/Exit" to="." method="_on_exit_button_down"]
+[connection signal="button_up" from="CanvasLayer/VBoxContainer/Exit" to="." method="_on_exit_button_up"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="area_entered" from="Area2D2" to="." method="_on_area_2d_2_area_entered"]
+[connection signal="area_exited" from="Area2D2" to="." method="_on_area_2d_2_area_exited"]
+[connection signal="area_entered" from="Area2D3" to="." method="_on_area_2d_3_area_entered"]
+[connection signal="area_exited" from="Area2D3" to="." method="_on_area_2d_3_area_exited"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
